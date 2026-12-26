@@ -106,7 +106,7 @@ val stanleyPortfolio = Portfolio(
         facts = listOf(
             Fact("1,300+", "schools on a QR attendance system"),
             Fact("10,000+", "check-ins on it every day"),
-            Fact("5,000+", "people make soap with Soapmate"),
+            Fact("10,000+", "people make soap with Soapmate"),
             Fact("6", "products use my component library")
         )
     ),
