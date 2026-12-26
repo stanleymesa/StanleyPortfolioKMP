@@ -1,0 +1,14 @@
+*.iml
+.kotlin
+.gradle
+**/build/
+!src/**/build/
+local.properties
+.idea
+.DS_Store
+node_modules/
+webApp/dist/
+.firebase/
+# Keys never belong here
+*-key.json
+*-firebase-adminsdk-*.json
