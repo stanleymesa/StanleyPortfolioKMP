@@ -1,6 +1,5 @@
 import { MotionProvider } from '../components/Motion.tsx';
 import { Contact } from '../sections/Contact.tsx';
-import { CurrentWork } from '../sections/CurrentWork.tsx';
 import { Hero } from '../sections/Hero.tsx';
 import { Journey } from '../sections/Journey.tsx';
 import { MainProject } from '../sections/MainProject.tsx';
@@ -16,7 +15,6 @@ export function App() {
       <Strip />
       <main>
         <MainProject />
-        <CurrentWork />
         <Rescue />
         <Projects />
         <Skills />

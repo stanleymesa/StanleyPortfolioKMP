@@ -12,7 +12,7 @@ const visible = () => [...document.querySelectorAll('.screen:not(.is-hidden)')].
 test('shows every project and every job', () => {
   render(<App />);
 
-  for (const name of [portfolio.mainProject.name, portfolio.currentWork.name, ...portfolio.projects.map((it) => it.name)]) {
+  for (const name of [portfolio.mainProject.name, ...portfolio.projects.map((it) => it.name)]) {
     expect(screen.getByRole('heading', { name })).toBeTruthy();
   }
   for (const job of portfolio.journey) expect(screen.getByText(job.place)).toBeTruthy();
@@ -56,15 +56,6 @@ test('a screen changes once its shape is folded', () => {
   expect(visible()).toContain(chats.desktop.description);
   expect(visible()).toContain(chats.phone.description);
   expect(visible()).not.toContain(report.desktop.description);
-});
-
-test('the clinic visit can be followed step by step', () => {
-  render(<App />);
-  for (const step of portfolio.currentWork.steps) {
-    click(step.label);
-    pass(500);
-    expect(visible()).toContain(step.image.description);
-  }
 });
 
 test('before and after stay as chosen', () => {

@@ -64,39 +64,6 @@ val stanleyPortfolio = Portfolio(
         stack = "Also in the stack: Koin, Ktor, Firebase Auth, Firestore and a Cloudflare Worker for WhatsApp. " +
             "This is a private app for the shop's staff."
     ),
-    currentWork = CurrentWork(
-        label = "My current job at Noak, since 2025",
-        name = "Noak Clinic",
-        text = "A tablet app that carries a clinic visit from the waiting room to the receipt. " +
-            "I build the screens that doctors and front desk staff work in.",
-        steps = listOf(
-            Step(
-                label = "Queue",
-                text = "The home screen shows who is waiting, which doctors are in, and who is ready to pay.",
-                image = Image("noak-queue", "Clinic home screen with available doctors, queues and checkouts")
-            ),
-            Step(
-                label = "Consultation",
-                text = "Allergies stay in view while the doctor writes notes and picks a diagnosis.",
-                image = Image(
-                    "noak-consultation",
-                    "Consultation screen with patient details, allergies and visit notes"
-                )
-            ),
-            Step(
-                label = "Prescription",
-                text = "A doctor can copy medication from an earlier visit instead of typing it again.",
-                image = Image("noak-prescription", "Prescription screen with past and current medication")
-            ),
-            Step(
-                label = "Payment",
-                text = "Checkout goes from handing out medication to payment, " +
-                    "and shows what is still unpaid from earlier visits.",
-                image = Image("noak-payment", "Checkout screen with the bill summary and payment details")
-            )
-        ),
-        stepsNote = "The people on these screens are samples."
-    ),
     rescue = Rescue(
         title = "From crashing to calm",
         text = "A school exam app with over 100,000 users ran without a crash 80% of the time. I moved it to " +
@@ -141,11 +108,10 @@ val stanleyPortfolio = Portfolio(
             links = listOf(playStore("com.noblesoftware.hrms"))
         ),
         Project(
-            name = "Cinebox",
-            image = "cinebox",
-            text = "Films in cinemas now, films coming soon, and the details of each.",
-            tech = "Kotlin, XML",
-            links = listOf(playStore("com.stanleymesa.cinebox"))
+            name = "Noak Clinic",
+            image = "noak-clinic",
+            text = "Queues, consultations, prescriptions and payment for clinics.",
+            tech = "Android tablet app, my current job"
         ),
         Project(
             name = "Portal Kampus",

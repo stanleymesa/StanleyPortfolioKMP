@@ -14,7 +14,6 @@ class ShapeApi internal constructor() {
     val square: String = MorphShape.Square.toClipPath()
     val cookie: String = MorphShape.Cookie.toClipPath()
     val clover: String = MorphShape.Clover.toClipPath()
-    val flower: String = MorphShape.Flower.toClipPath()
     val burst: String = MorphShape.Burst.toClipPath()
     val jagged: String = MorphShape.Jagged.toClipPath()
 

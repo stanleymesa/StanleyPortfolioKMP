@@ -1,6 +1,5 @@
 package com.stanleymesa.portfolio.web
 
-import com.stanleymesa.portfolio.feature.portfolio.domain.CurrentWork
 import com.stanleymesa.portfolio.feature.portfolio.domain.Fact
 import com.stanleymesa.portfolio.feature.portfolio.domain.Image
 import com.stanleymesa.portfolio.feature.portfolio.domain.Job
@@ -14,7 +13,6 @@ import com.stanleymesa.portfolio.feature.portfolio.domain.Project
 import com.stanleymesa.portfolio.feature.portfolio.domain.Rescue
 import com.stanleymesa.portfolio.feature.portfolio.domain.Screen
 import com.stanleymesa.portfolio.feature.portfolio.domain.Skill
-import com.stanleymesa.portfolio.feature.portfolio.domain.Step
 import com.stanleymesa.portfolio.feature.portfolio.domain.nameTiles
 
 /** [Portfolio] with the arrays that JavaScript knows. */
@@ -22,7 +20,6 @@ import com.stanleymesa.portfolio.feature.portfolio.domain.nameTiles
 class WebPortfolio internal constructor(portfolio: Portfolio) {
     val profile = WebProfile(portfolio.profile)
     val mainProject = WebMainProject(portfolio.mainProject)
-    val currentWork = WebCurrentWork(portfolio.currentWork)
     val rescue = WebRescue(portfolio.rescue)
     val projects: Array<WebProject> = portfolio.projects.mapToArray(::WebProject)
     val skills: Array<WebSkill> = portfolio.skills.mapToArray(::WebSkill)
@@ -87,22 +84,6 @@ class WebScreen internal constructor(screen: Screen) {
 class WebPlatform internal constructor(platform: Platform) {
     val name: String = platform.name
     val text: String = platform.text
-}
-
-@JsExport
-class WebCurrentWork internal constructor(work: CurrentWork) {
-    val label: String = work.label
-    val name: String = work.name
-    val text: String = work.text
-    val steps: Array<WebStep> = work.steps.mapToArray(::WebStep)
-    val stepsNote: String = work.stepsNote
-}
-
-@JsExport
-class WebStep internal constructor(step: Step) {
-    val label: String = step.label
-    val text: String = step.text
-    val image = WebImage(step.image)
 }
 
 @JsExport

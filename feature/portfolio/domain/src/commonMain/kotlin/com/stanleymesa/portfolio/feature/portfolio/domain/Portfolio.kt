@@ -4,7 +4,6 @@ package com.stanleymesa.portfolio.feature.portfolio.domain
 data class Portfolio(
     val profile: Profile,
     val mainProject: MainProject,
-    val currentWork: CurrentWork,
     val rescue: Rescue,
     val projects: List<Project>,
     val skills: List<Skill>,
@@ -45,17 +44,6 @@ data class MainProject(
 data class Screen(val label: String, val text: String, val desktop: Image, val phone: Image)
 
 data class Platform(val name: String, val text: String)
-
-/** The app of the current job. The [steps] are screens in the order people use them. */
-data class CurrentWork(
-    val label: String,
-    val name: String,
-    val text: String,
-    val steps: List<Step>,
-    val stepsNote: String
-)
-
-data class Step(val label: String, val text: String, val image: Image)
 
 /** An app that got a lot more stable. */
 data class Rescue(

@@ -5,7 +5,7 @@ import { portfolio, shapes } from '../app/sharedApp.ts';
 import { useMotion } from '../components/Motion.tsx';
 import { Shape } from '../components/Shape.tsx';
 
-const COLORS = ['pink', 'red', 'yellow', 'teal', 'yellow', 'red', 'pink', 'teal'];
+const COLORS = ['pink', 'red', 'yellow', 'teal', 'violet', 'red', 'pink', 'teal'];
 
 export function Projects() {
   return (
