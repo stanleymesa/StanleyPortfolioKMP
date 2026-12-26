@@ -1,6 +1,6 @@
 # Stanley Mesa, portfolio
 
-The site at https://stanley.soapmate.id, built with Kotlin Multiplatform and TypeScript. It has the same
+The site at https://stanleymesa.web.app, built with Kotlin Multiplatform and TypeScript. It has the same
 structure as InekeCakeKMP, the main project it shows.
 
 | Platform | UI | Logic |
@@ -33,7 +33,11 @@ npm install
 npm run start    # then open http://localhost:8080
 ```
 
-`npm run build` writes the finished site to `webApp/dist`. Any host for static files can serve it.
+### Put it online
+
+It is on Firebase Hosting, in a project of its own, which `webApp/.firebaserc` names. Log in once with
+`npx firebase-tools@16 login`, then run `npm test` and `npm run deploy`. To go back to the version before, open
+Hosting in the Firebase console and choose Rollback.
 
 ## Test
 
