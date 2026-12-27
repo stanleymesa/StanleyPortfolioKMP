@@ -1,4 +1,5 @@
 import { MotionProvider } from '../components/Motion.tsx';
+import { useLinkedSection } from '../components/useLinkedSection.ts';
 import { Contact } from '../sections/Contact.tsx';
 import { Hero } from '../sections/Hero.tsx';
 import { Journey } from '../sections/Journey.tsx';
@@ -9,6 +10,8 @@ import { Skills } from '../sections/Skills.tsx';
 import { Strip } from '../sections/Strip.tsx';
 
 export function App() {
+  useLinkedSection();
+
   return (
     <MotionProvider>
       <Hero />
