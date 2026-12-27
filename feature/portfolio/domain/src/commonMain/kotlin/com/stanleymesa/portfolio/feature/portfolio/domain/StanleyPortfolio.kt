@@ -35,7 +35,7 @@ val stanleyPortfolio = Portfolio(
                 text = "Sales are drawn as cakes. The taller the cake, the better the week, " +
                     "and the best week gets the candle.",
                 desktop = Image("ineke-report-desktop", "Sales report on the web, with a bar chart made of cakes"),
-                phone = Image("ineke-report-phone", "The same sales report on a phone")
+                phone = Image("ineke-report-phone", "The same sales report in the Android app")
             ),
             Screen(
                 label = "WhatsApp chats",
@@ -44,13 +44,13 @@ val stanleyPortfolio = Portfolio(
                     "ineke-chat-desktop",
                     "List of customer chats on the web, with who still needs a reply"
                 ),
-                phone = Image("ineke-chat-phone", "The same chat list on a phone")
+                phone = Image("ineke-chat-phone", "The same chat list in the Android app")
             ),
             Screen(
                 label = "Orders to confirm",
                 text = "Each WhatsApp order becomes a card that an admin checks, edits and confirms.",
                 desktop = Image("ineke-orders-desktop", "Orders waiting for confirmation on the web"),
-                phone = Image("ineke-orders-phone", "An order waiting for confirmation on a phone")
+                phone = Image("ineke-orders-phone", "An order waiting for confirmation in the Android app")
             )
         ),
         screensNote = "The names and amounts on these screens are samples.",
