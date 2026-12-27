@@ -65,3 +65,18 @@ test('before and after stay as chosen', () => {
   pass(shapes.beatMillis * 12);
   expect(screen.getByText(portfolio.rescue.before.value)).toBeTruthy();
 });
+
+test('a link to a section opens the page there', () => {
+  const opened: string[] = [];
+  Element.prototype.scrollIntoView = function () { opened.push(this.id); };
+  vi.spyOn(performance, 'getEntriesByType').mockReturnValue([]);
+
+  location.hash = '#contact';
+  render(<App />);
+  expect(opened).toEqual(['contact']);
+
+  location.hash = '#nothing-here';
+  render(<App />);
+  expect(opened).toEqual(['contact']);
+  location.hash = '';
+});
