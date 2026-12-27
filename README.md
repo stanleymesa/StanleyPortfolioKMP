@@ -21,6 +21,7 @@ build-logic                 Gradle convention plugin, so each module's build fil
 
 - Texts, projects and jobs are in `StanleyPortfolio.kt`, in `feature/portfolio/domain`.
 - Images are in `webApp/src/images`. The Kotlin texts name them without `.webp`.
+- The screens of the main project also need a picture of the app in dark, with `-dark` after the name.
 - The resume is in `webApp/public/assets/files`. After you add a new version, change `resumeUrl`.
 
 ## Run
@@ -50,5 +51,10 @@ npm test            # React app. Run `npm run build:shared` and `npm install` fi
 
 Every shape is a CSS polygon with 180 points, so a plain CSS transition morphs one into any other. The button at
 the top pauses everything, and the page stands still by itself for people who asked their device for less motion.
+
+## Light and dark
+
+The page follows the device until a visitor uses the button at the top. The colors of both themes are at the top of
+`webApp/src/theme/base.css`. `webApp/public/theme.js` sets the theme before the first paint.
 
 `webApp/public/flutter_service_worker.js` removes the old site from the browsers of returning visitors. Keep it.

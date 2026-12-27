@@ -3,16 +3,22 @@ import { afterEach, beforeEach, vi } from 'vitest';
 
 beforeEach(() => {
   vi.useFakeTimers();
-  prefersReducedMotion(false);
+  device();
 });
 
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  localStorage.clear();
+  delete document.documentElement.dataset.theme;
 });
 
 /** The test page has no media queries of its own. */
-export function prefersReducedMotion(matches: boolean) {
-  vi.stubGlobal('matchMedia', () => ({ matches, addEventListener: () => {}, removeEventListener: () => {} }));
+export function device({ isStill = false, isDark = false } = {}) {
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query.includes('dark') ? isDark : isStill,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
 }

@@ -44,7 +44,7 @@ export function MainProject() {
           <Shape clip={isFolded ? shapes.clover : DESKTOP} color="plum" className="desktop">
             <Screens images={project.screens.map((it) => it.desktop)} shown={shown} />
           </Shape>
-          <Shape clip={isFolded ? shapes.burst : PHONE} color="ink" className="phone">
+          <Shape clip={isFolded ? shapes.burst : PHONE} color="phone" className="phone">
             <Screens images={project.screens.map((it) => it.phone)} shown={shown} />
           </Shape>
         </div>

@@ -2,7 +2,7 @@
 
 .hero {
   padding: 0 var(--side) clamp(40px, 5vw, 64px);
-  background: var(--yellow);
+  background: var(--hero);
 }
 
 .hero nav {
@@ -100,7 +100,7 @@
 .strip {
   overflow: hidden;
   padding: 18px 0;
-  background: var(--ink);
+  background: var(--strip);
 }
 
 .strip-row {
@@ -124,8 +124,8 @@
 /* Main project */
 
 .main-project {
-  background: #ffd8eb;
-  color: #3d1430;
+  background: var(--work);
+  color: var(--on-work);
 }
 
 .main-project .heading {
@@ -142,13 +142,13 @@
 }
 
 .screen-tabs .button {
-  background: var(--white);
-  color: #3d1430;
+  background: var(--tab);
+  color: var(--on-work);
 }
 
 .screen-tabs .button[aria-pressed='true'] {
-  background: var(--plum);
-  color: var(--white);
+  background: var(--chosen-tab);
+  color: var(--on-chosen-tab);
 }
 
 .stage {
@@ -246,7 +246,7 @@
 /* From crashing to calm */
 
 .rescue {
-  background: var(--teal);
+  background: var(--rescue);
   color: var(--white);
 }
 
@@ -315,7 +315,7 @@
 /* More apps */
 
 .projects {
-  background: var(--sky);
+  background: var(--projects);
 }
 
 .shelf {
@@ -344,7 +344,7 @@
 }
 
 .card-tech {
-  color: #4f4b42;
+  color: var(--muted);
   font-size: 15px;
 }
 
@@ -447,7 +447,8 @@
 .contact {
   overflow: hidden;
   padding: clamp(60px, 8vw, 110px) var(--side) 26px;
-  background: var(--red);
+  background: var(--contact);
+  color: var(--on-contact);
 }
 
 .contact .inner,

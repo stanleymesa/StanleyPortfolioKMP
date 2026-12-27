@@ -10,7 +10,7 @@ const LOOKS = [
   ['teal', 'white', '7%'],
   ['pink', 'ink', '14%'],
   ['sky', 'ink', '21%'],
-  ['ink', 'white', '14%'],
+  ['quiet', 'white', '14%'],
   ['yellow', 'ink', '7%'],
 ];
 
