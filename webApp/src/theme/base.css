@@ -31,6 +31,8 @@ body {
   background: var(--white);
   color: var(--ink);
   font: 17px/1.55 var(--text);
+  /* Text can still be selected, but the arrow does not change into a text cursor over it. */
+  cursor: default;
 }
 
 .page :is(h1, h2, h3, p, ul) {
