@@ -40,7 +40,7 @@ data class MainProject(
     val stack: String
 )
 
-/** The same page of an app on the web and on a phone. */
+/** The same page of an app on the web and in the Android app. */
 data class Screen(val label: String, val text: String, val desktop: Image, val phone: Image)
 
 data class Platform(val name: String, val text: String)
