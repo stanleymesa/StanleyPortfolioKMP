@@ -26,6 +26,8 @@ const LINKS = ['Work', 'Skills', 'Journey', 'Contact'];
 export function Hero() {
   const { isStill, toggle } = useMotion();
   const theme = useTheme();
+  const themeLabel = theme.isDark ? 'Light mode' : 'Dark mode';
+  const motionLabel = isStill ? 'Play motion' : 'Pause motion';
 
   return (
     <header id="top" className="hero">
@@ -39,14 +41,15 @@ export function Hero() {
             <button
               type="button"
               className="button on-bold icon-button"
-              aria-label={theme.isDark ? 'Light mode' : 'Dark mode'}
-              title={theme.isDark ? 'Light mode' : 'Dark mode'}
+              aria-label={themeLabel}
+              title={themeLabel}
               onClick={theme.toggle}
             >
               {theme.isDark ? <SunIcon /> : <MoonIcon />}
             </button>
-            <button type="button" className="button on-bold" onClick={toggle}>
-              {isStill ? 'Play motion' : 'Pause motion'}
+            <button type="button" className="button on-bold is-short" aria-label={motionLabel} onClick={toggle}>
+              {isStill ? <PlayIcon /> : <PauseIcon />}
+              <span>{motionLabel}</span>
             </button>
           </div>
         </nav>
@@ -83,6 +86,22 @@ function MoonIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+    </svg>
+  );
+}
+
+function PlayIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 5l11 7-11 7Z" />
+    </svg>
+  );
+}
+
+function PauseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 5v14M16 5v14" style={{ strokeWidth: 4 }} />
     </svg>
   );
 }
