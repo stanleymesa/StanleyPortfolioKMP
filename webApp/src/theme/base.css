@@ -10,10 +10,61 @@
   --plum: #864b6f;
   --rose: #f05b78;
   --violet: #7a22e8;
+
+  /* These change in the dark theme. An on- color is for text on the color of that name. */
+  --page: var(--white);
+  --on-page: var(--ink);
+  --muted: #4f4b42;
+  --focus: var(--teal);
+  --bold: var(--ink);
+  --on-bold: var(--white);
+  --quiet: var(--ink);
+  --phone: var(--ink);
+  --hero: #ffcb2e;
+  --strip: var(--ink);
+  --work: #ffd8eb;
+  --on-work: #3d1430;
+  --tab: var(--white);
+  --chosen-tab: var(--plum);
+  --on-chosen-tab: var(--white);
+  --rescue: var(--teal);
+  --projects: var(--sky);
+  --contact: var(--red);
+  --on-contact: var(--ink);
+
   --spring: cubic-bezier(0.34, 1.5, 0.5, 1);
   --display: 'Unbounded Variable', sans-serif;
   --text: 'Figtree Variable', system-ui, sans-serif;
   --side: max(5vw, 20px);
+
+  color-scheme: light;
+  background: var(--page);
+}
+
+/* The shapes keep their bright colors, and the sections behind them turn dark. */
+:root[data-theme='dark'] {
+  --teal: #14757e;
+  --page: #171614;
+  --on-page: #f4efe6;
+  --muted: #b5c4ca;
+  --focus: var(--sky);
+  --bold: var(--yellow);
+  --on-bold: var(--ink);
+  --quiet: var(--plum);
+  --phone: #5d3a51;
+  --hero: #171614;
+  --strip: #2a2824;
+  --work: #2b1023;
+  --on-work: #ffd8eb;
+  --tab: #4d2541;
+  --chosen-tab: #fab1da;
+  --on-chosen-tab: #501e3f;
+  --rescue: #07363b;
+  --projects: #0e2934;
+  --contact: #7d1a10;
+  --on-contact: var(--white);
+
+  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -28,8 +79,8 @@ body {
 
 .page {
   overflow-x: clip;
-  background: var(--white);
-  color: var(--ink);
+  background: var(--page);
+  color: var(--on-page);
   font: 17px/1.55 var(--text);
   /* Text can still be selected, but the arrow does not change into a text cursor over it. */
   cursor: default;
@@ -64,7 +115,7 @@ body {
 }
 
 .page :focus-visible {
-  outline: 3px solid var(--teal);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -74,7 +125,7 @@ body {
 }
 
 .page .contact :focus-visible {
-  outline-color: var(--ink);
+  outline-color: var(--on-contact);
 }
 
 .sr-only {
@@ -146,9 +197,9 @@ body {
   border-radius: 10px;
 }
 
-.on-ink {
-  background: var(--ink);
-  color: var(--white);
+.on-bold {
+  background: var(--bold);
+  color: var(--on-bold);
 }
 
 .page .on-teal {
@@ -156,7 +207,8 @@ body {
   color: var(--white);
 }
 
-.on-white {
+/* Links too, which otherwise take the color of the text around them. */
+.page .on-white {
   background: var(--white);
   color: var(--ink);
 }
@@ -164,6 +216,25 @@ body {
 .on-yellow {
   background: var(--yellow);
   color: var(--ink);
+}
+
+.icon-button {
+  width: 52px;
+  padding: 0;
+}
+
+.button svg {
+  width: 24px;
+  fill: currentcolor;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* On a phone there is only room for the icon, and on a larger screen the words are clearer. */
+.is-short svg {
+  display: none;
 }
 
 /* Every shape has the same number of points, so the browser can morph one into any other. */
@@ -212,5 +283,18 @@ body {
 
   .lead {
     font-size: 17px;
+  }
+
+  .button.is-short {
+    width: 52px;
+    padding: 0;
+  }
+
+  .is-short svg {
+    display: block;
+  }
+
+  .is-short span {
+    display: none;
   }
 }

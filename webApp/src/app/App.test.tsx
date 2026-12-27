@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { expect, test, vi } from 'vitest';
-import { prefersReducedMotion } from '../test/setup.ts';
+import { device } from '../test/setup.ts';
 import { App } from './App.tsx';
 import { portfolio, shapes } from './sharedApp.ts';
 
@@ -35,7 +35,7 @@ test('the shapes move until someone pauses them', () => {
 });
 
 test('nothing moves for someone who asked their device for less motion', () => {
-  prefersReducedMotion(true);
+  device({ isStill: true });
   render(<App />);
   const first = outlines();
   pass(shapes.beatMillis * 5);
@@ -56,6 +56,29 @@ test('a screen changes once its shape is folded', () => {
   expect(visible()).toContain(chats.desktop.description);
   expect(visible()).toContain(chats.phone.description);
   expect(visible()).not.toContain(report.desktop.description);
+});
+
+test('the dark theme also shows the app in dark, and the choice is kept', () => {
+  render(<App />);
+  const [report] = portfolio.mainProject.screens;
+  const source = () => screen.getByAltText(report.phone.description).getAttribute('src');
+  const theme = () => document.documentElement.dataset.theme;
+  expect(source()).not.toContain('-dark');
+
+  click('Dark mode');
+  expect(theme()).toBe('dark');
+  expect(localStorage.getItem('theme')).toBe('dark');
+  for (const { desktop, phone } of portfolio.mainProject.screens) {
+    for (const image of [desktop, phone]) {
+      expect(screen.getByAltText(image.description).getAttribute('src')).toContain(`${image.name}-dark`);
+    }
+  }
+
+  // Back at the theme of the device, there is no choice left to keep.
+  click('Light mode');
+  expect(theme()).toBe('light');
+  expect(localStorage.getItem('theme')).toBeNull();
+  expect(source()).not.toContain('-dark');
 });
 
 test('before and after stay as chosen', () => {

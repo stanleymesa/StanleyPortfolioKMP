@@ -6,7 +6,7 @@ import { usePokes } from '../components/usePokes.ts';
 
 const COLORS = [
   ['teal', 'yellow'],
-  ['red', 'ink'],
+  ['red', 'bold'],
   ['pink', 'red'],
 ];
 

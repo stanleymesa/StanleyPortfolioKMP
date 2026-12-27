@@ -24,7 +24,7 @@ export function Contact() {
           <h2>Need an app?<br />Email me.</h2>
           <div className="buttons">
             <a className="button on-white" href={`mailto:${profile.email}`}>{profile.email}</a>
-            <button type="button" className="button on-ink" onClick={copy}>
+            <button type="button" className="button on-bold" onClick={copy}>
               <span aria-live="polite">{isCopied ? 'Copied' : 'Copy email'}</span>
             </button>
           </div>

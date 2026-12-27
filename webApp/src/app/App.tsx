@@ -1,4 +1,5 @@
 import { MotionProvider } from '../components/Motion.tsx';
+import { ThemeProvider } from '../components/Theme.tsx';
 import { useLinkedSection } from '../components/useLinkedSection.ts';
 import { Contact } from '../sections/Contact.tsx';
 import { Hero } from '../sections/Hero.tsx';
@@ -13,17 +14,19 @@ export function App() {
   useLinkedSection();
 
   return (
-    <MotionProvider>
-      <Hero />
-      <Strip />
-      <main>
-        <MainProject />
-        <Rescue />
-        <Projects />
-        <Skills />
-        <Journey />
-      </main>
-      <Contact />
-    </MotionProvider>
+    <ThemeProvider>
+      <MotionProvider>
+        <Hero />
+        <Strip />
+        <main>
+          <MainProject />
+          <Rescue />
+          <Projects />
+          <Skills />
+          <Journey />
+        </main>
+        <Contact />
+      </MotionProvider>
+    </ThemeProvider>
   );
 }
