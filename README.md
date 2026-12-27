@@ -1,6 +1,6 @@
 # Stanley Mesa, portfolio
 
-The site at https://stanleymesa.web.app, built with Kotlin Multiplatform and TypeScript. It has the same
+The site at https://stanleymesa.com, built with Kotlin Multiplatform and TypeScript. It has the same
 structure as InekeCakeKMP, the main project it shows.
 
 | Platform | UI | Logic |

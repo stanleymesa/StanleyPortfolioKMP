@@ -21,7 +21,7 @@ val stanleyPortfolio = Portfolio(
         email = "stanleymesa2001@gmail.com",
         githubUrl = "https://github.com/stanleymesa",
         linkedInUrl = "https://www.linkedin.com/in/stanleymesaariel/",
-        resumeUrl = "/assets/files/stanley_resume_v1.0.14.pdf"
+        resumeUrl = "/assets/files/stanley_resume_v1.0.15.pdf"
     ),
     mainProject = MainProject(
         label = "Main project, 2026",
