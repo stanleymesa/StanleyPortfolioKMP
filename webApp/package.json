@@ -1,0 +1,33 @@
+{
+  "name": "webApp",
+  "version": "2.0.0",
+  "description": "Portfolio of Stanley Mesa, built with React on the shared Kotlin logic",
+  "type": "module",
+  "scripts": {
+    "build": "npm run typecheck && vite build",
+    "deploy": "npm run build && npx firebase-tools@16 deploy --only hosting",
+    "preview": "vite preview",
+    "start": "vite",
+    "test": "vitest run",
+    "typecheck": "tsc && tsc -p tsconfig.node.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.2.0",
+    "@fontsource-variable/unbounded": "^5.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sharedLogic": "0.0.0-unspecified"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "jsdom": "^31.3.0",
+    "typescript": "^5.0.2",
+    "vite": "^7.1.6",
+    "vitest": "^5.1.2"
+  }
+}

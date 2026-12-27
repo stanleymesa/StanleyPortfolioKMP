@@ -1,0 +1,208 @@
+:root {
+  --ink: #1b1a17;
+  --white: #ffffff;
+  --yellow: #ffcb2e;
+  --red: #f2452f;
+  --teal: #0a4a50;
+  --sky: #bde6f7;
+  --pink: #ffb3d1;
+  --coral: #ff8a78;
+  --plum: #864b6f;
+  --rose: #f05b78;
+  --violet: #7a22e8;
+  --spring: cubic-bezier(0.34, 1.5, 0.5, 1);
+  --display: 'Unbounded Variable', sans-serif;
+  --text: 'Figtree Variable', system-ui, sans-serif;
+  --side: max(5vw, 20px);
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  overflow-x: clip;
+  background: var(--white);
+  color: var(--ink);
+  font: 17px/1.55 var(--text);
+}
+
+.page :is(h1, h2, h3, p, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+.page h2 {
+  font: 800 clamp(30px, 5vw, 66px)/1.05 var(--display);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.page h3 {
+  font: 700 19px/1.25 var(--display);
+  letter-spacing: -0.01em;
+}
+
+.page a {
+  color: inherit;
+}
+
+.page a:hover {
+  text-decoration-thickness: 3px;
+}
+
+.page img {
+  display: block;
+}
+
+.page :focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* The focus ring must stand out from the section behind it. */
+.page .rescue :focus-visible {
+  outline-color: var(--yellow);
+}
+
+.page .contact :focus-visible {
+  outline-color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.band {
+  padding: clamp(60px, 6.2vw, 86px) var(--side);
+}
+
+.inner {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.two.heading {
+  gap: 28px 32px;
+  align-items: end;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.page .label {
+  margin-bottom: 14px;
+}
+
+.lead {
+  font-size: 19px;
+}
+
+.caption {
+  font-size: 15px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 26px;
+  font: 700 16px var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-radius 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.button:hover {
+  border-radius: 10px;
+}
+
+.on-ink {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.page .on-teal {
+  background: var(--teal);
+  color: var(--white);
+}
+
+.on-white {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.on-yellow {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* Every shape has the same number of points, so the browser can morph one into any other. */
+.shape {
+  display: block;
+  transition:
+    clip-path 0.9s var(--spring),
+    background-color 0.6s;
+}
+
+.turning {
+  animation: turn 60s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.screen {
+  position: absolute;
+  object-fit: cover;
+}
+
+.screen.is-hidden {
+  visibility: hidden;
+}
+
+.still .turning {
+  animation-play-state: paused;
+}
+
+.still :is(.shape, .button) {
+  transition: none;
+}
+
+@media (max-width: 760px) {
+  .band {
+    padding-block: 46px;
+  }
+
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lead {
+    font-size: 17px;
+  }
+}
